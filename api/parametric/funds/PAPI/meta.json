@@ -65,13 +65,13 @@
   "source": "derived: shares outstanding x NAV (the issuer publishes no net assets figure)"
  },
  "yields": {
-  "dividendYield": 6.85,
-  "dividendYieldText": "6.85%",
+  "dividendYield": 6.66,
+  "dividendYieldText": "6.66%",
   "dividendYieldBasis": "indicated",
   "dividendYieldKind": "indicated (latest distribution x payments per year / market price)",
-  "secYield": 2.77,
-  "secYieldText": "2.77%",
-  "secYieldKind": "30-day SEC yield as published by eatonvance.com, as of Nov 25 2026"
+  "secYield": 2.75,
+  "secYieldText": "2.75%",
+  "secYieldKind": "30-day SEC yield as published by eatonvance.com, as of Nov 27 2026"
  },
  "returns": {
   "derivedFrom": "official Eaton Vance / MSIM published returns; month-to-date and history-derived periods use the Yahoo Finance adjusted series",
@@ -260,6 +260,10 @@
    [
     "10/30/2026",
     "0.162677"
+   ],
+   [
+    "11/30/2026",
+    "0.158061"
    ]
   ]
  },
@@ -278,8 +282,8 @@
    "history/001.json"
   ],
   "pageSize": 1000,
-  "totalRows": 780,
-  "asOf": "Nov 27 2026",
+  "totalRows": 781,
+  "asOf": "Nov 30 2026",
   "source": "Yahoo Finance public chart API (adjusted close)"
  }
 }
