@@ -30,38 +30,38 @@
   "display": "0.29%",
   "grossDisplay": "0.29%",
   "netDisplay": "0.29%",
-  "asOf": "Nov 30 2026",
+  "asOf": "Dec 01 2026",
   "source": "official Eaton Vance / MSIM product data (net and gross expense ratio; terValue is the net ratio)"
  },
  "nav": {
-  "display": "$28.08",
-  "value": 28.0765,
-  "asOfDate": "2026-11-30",
+  "display": "$28.06",
+  "value": 28.0639,
+  "asOfDate": "2026-12-01",
   "source": "official Eaton Vance / MSIM product data (pricing)"
  },
  "marketPrice": {
-  "display": "$28.12",
-  "value": 28.12,
-  "asOfDate": "2026-11-30",
+  "display": "$28.10",
+  "value": 28.1,
+  "asOfDate": "2026-12-01",
   "source": "official Eaton Vance / MSIM product data (market price)"
  },
  "premiumDiscount": {
-  "display": "0.15%",
-  "value": 0.15,
-  "asOfDate": "2026-11-30",
+  "display": "0.13%",
+  "value": 0.13,
+  "asOfDate": "2026-12-01",
   "source": "computed from the issuer NAV and market price of the same date",
   "amount": 0.04
  },
  "bidAskSpread": {
   "display": "0.28%",
   "value": 0.28,
-  "asOfDate": "2026-11-30",
+  "asOfDate": "2026-12-01",
   "source": "official Eaton Vance / MSIM product data (median bid/ask spread)"
  },
  "aum": {
-  "display": "$593.82 M",
-  "value": 593817975,
-  "asOfDate": "Nov 30 2026",
+  "display": "$597.76 M",
+  "value": 597761070,
+  "asOfDate": "Dec 01 2026",
   "source": "derived: shares outstanding x NAV (the issuer publishes no net assets figure)"
  },
  "yields": {
@@ -76,23 +76,23 @@
  "returns": {
   "derivedFrom": "official Eaton Vance / MSIM published returns; month-to-date and history-derived periods use the Yahoo Finance adjusted series",
   "monthEnd": {
-   "asOfDate": "Oct 31 2026",
-   "mo1": 8.21,
-   "mo1Text": "8.21%",
-   "qtd": 8.21,
-   "qtdText": "8.21%",
-   "ytd": 16.47,
-   "ytdText": "16.47%",
-   "yr1": 20.46,
-   "yr1Text": "20.46%",
-   "yr3": 13.07,
-   "yr3Text": "13.07%",
+   "asOfDate": "Nov 30 2026",
+   "mo1": 0.1,
+   "mo1Text": "0.10%",
+   "qtd": 8.32,
+   "qtdText": "8.32%",
+   "ytd": 16.58,
+   "ytdText": "16.58%",
+   "yr1": 16.67,
+   "yr1Text": "16.67%",
+   "yr3": 12.14,
+   "yr3Text": "12.14%",
    "yr5": null,
    "yr5Text": "—",
    "yr10": null,
    "yr10Text": "—",
-   "sinceInception": 11.99,
-   "sinceInceptionText": "11.99%"
+   "sinceInception": 11.69,
+   "sinceInceptionText": "11.69%"
   },
   "quarterEndBasis": "official Eaton Vance / MSIM quarter-end NAV returns (fund detail page)",
   "quarterEnd": {
@@ -105,7 +105,7 @@
    "sinceInception": 9.4
   },
   "returnsBasis": "official Eaton Vance / MSIM month-end NAV returns (fund detail page)",
-  "performanceAsOf": "2026-10-31"
+  "performanceAsOf": "2026-11-30"
  },
  "distributions": {
   "frequency": "Monthly",
@@ -283,7 +283,7 @@
   ],
   "pageSize": 1000,
   "totalRows": 782,
-  "asOf": "Nov 30 2026",
+  "asOf": "Dec 01 2026",
   "source": "Yahoo Finance public chart API (adjusted close)"
  }
 }
