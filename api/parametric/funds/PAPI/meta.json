@@ -71,7 +71,7 @@
   "dividendYieldKind": "indicated (latest distribution x payments per year / market price)",
   "secYield": 2.77,
   "secYieldText": "2.77%",
-  "secYieldKind": "30-day SEC yield as published by eatonvance.com, as of Nov 30 2026"
+  "secYieldKind": "30-day SEC yield as published by eatonvance.com, as of Dec 01 2026"
  },
  "returns": {
   "derivedFrom": "official Eaton Vance / MSIM published returns; month-to-date and history-derived periods use the Yahoo Finance adjusted series",
@@ -282,8 +282,8 @@
    "history/001.json"
   ],
   "pageSize": 1000,
-  "totalRows": 782,
-  "asOf": "Dec 01 2026",
+  "totalRows": 783,
+  "asOf": "Dec 02 2026",
   "source": "Yahoo Finance public chart API (adjusted close)"
  }
 }
