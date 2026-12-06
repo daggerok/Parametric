@@ -965,6 +965,10 @@ describe('pipeline', () => {
         expect(row.terGrossValue).toBe(0.35);
       }
       expect(JSON.parse(published['funds/PAPI/meta.json']).expense).toMatchObject({ net: 0.29, gross: 0.35 });
+      // the mock's bars of 2026-08-03, 08-10 (no close, dropped) and 08-17 are the whole history: only 1W is covered, 1M and longer are null
+      const ranges = JSON.parse(published['ranges.json']);
+      expect([ranges.windows, ranges.counts, Object.keys(ranges.ranges)]).toEqual([['1W', '1M', '1Q', '6M', '1Y', '2Y', '3Y', '5Y', '10Y'], { symbols: 3 }, ['PAPI', 'PEPS', 'PHEQ']]);
+      expect(ranges.ranges.PAPI).toEqual({ asOf: '2026-08-17', close: 28.24, since: '2026-08-03', low: [28.24, null, null, null, null, null, null, null, null], high: [28.24, null, null, null, null, null, null, null, null] });
     });
   });
 
