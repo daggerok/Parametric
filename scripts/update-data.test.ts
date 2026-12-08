@@ -969,6 +969,10 @@ describe('pipeline', () => {
       const ranges = JSON.parse(published['ranges.json']);
       expect([ranges.windows, ranges.counts, Object.keys(ranges.ranges)]).toEqual([['1W', '1M', '1Q', '6M', '1Y', '2Y', '3Y', '5Y', '10Y'], { symbols: 3 }, ['PAPI', 'PEPS', 'PHEQ']]);
       expect(ranges.ranges.PAPI).toEqual({ asOf: '2026-08-17', close: 28.24, since: '2026-08-03', low: [28.24, null, null, null, null, null, null, null, null], high: [28.24, null, null, null, null, null, null, null, null] });
+      // candles.json (shared candles block) from the same chart: the bars of 2026-08-03 and 08-17 are the whole history, so D has two candles, W has the two weeks with an empty one between (08-10 had no close), M, Q and Y hold both bars
+      const candles = JSON.parse(published['candles.json']);
+      expect([candles.timeframes, candles.counts, Object.keys(candles.candles)]).toEqual([['D', 'W', 'M', 'Q', 'Y'], { symbols: 3 }, ['PAPI', 'PEPS', 'PHEQ']]);
+      expect(candles.candles.PAPI).toEqual({ asOf: '2026-08-17', close: 28.24, since: '2026-08-03', D: [null, ['2026-08-03', 27.67, 27.67, 27.67], ['2026-08-17', 28.24, 28.24, 28.24]], W: [['2026-08-03', 27.67, 27.67, 27.67], null, ['2026-08-17', 28.24, 28.24, 28.24]], M: [null, null, ['2026-08-01', 27.67, 28.24, 28.24]], Q: [null, null, ['2026-07-01', 27.67, 28.24, 28.24]], Y: [null, null, ['2026-01-01', 27.67, 28.24, 28.24]], ath: [null, null] });
     });
   });
 
