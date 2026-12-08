@@ -2,7 +2,7 @@
  "ticker": "PEPS",
  "page": 1,
  "pageSize": 1000,
- "totalRows": 409,
+ "totalRows": 410,
  "headers": [
   "Date",
   "Close",
@@ -2463,6 +2463,12 @@
    "Close": "31.381001",
    "Adj Close": "31.38",
    "Volume": "100"
+  },
+  {
+   "Date": "Dec 07 2026",
+   "Close": "30.983801",
+   "Adj Close": "30.98",
+   "Volume": "34"
   }
  ]
 }
