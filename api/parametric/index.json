@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-09T00:04:28Z",
+ "generatedAt": "2026-12-09T05:57:50Z",
  "source": {
   "provider": "Eaton Vance / MSIM product pages (ETF catalog, fund facts, returns and distributions); SEC EDGAR Form N-PORT-P holdings; Yahoo Finance chart API (daily NAV history and dividends)",
   "site": "https://www.eatonvance.com",
@@ -227,7 +227,7 @@
     "week52Low": 27.136,
     "week52High": 33.7,
     "range52w": 61.96,
-    "range52wClose": 31.2031,
+    "range52wClose": 31.203,
     "range52wAsOf": "2026-12-08",
     "range52wSince": null,
     "range52wBasis": "Close",
