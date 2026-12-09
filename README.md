@@ -42,7 +42,7 @@ The script is directly executable (`#!/usr/bin/env bun`); `bun scripts/update-da
 
 Precedence, later wins: file defaults < advanced JSON < nonblank inputs < protected Actions variable/env. In a local run the environment is the last layer, and an explicitly set variable wins even when empty (it clears the control). `PARAMETRIC_<NAME>` takes precedence over `<NAME>`, and the legacy `PARAMETRIC_LIMIT` (`MAX_FETCHES`) and `HISTORICAL_PAGE_SIZE` (`HISTORY_PAGE_SIZE`) aliases still work. Unknown keys, non-scalar values, multiline values and invalid values are rejected before any request or write.
 
-The **Update Parametric ETF data** workflow runs weekly and on demand. It exposes the most common controls as manual inputs and accepts every other control through the `advanced` JSON input (for example `{"STORE_RAW_DOWNLOADS":"true","CATALOG_URL":"https://..."}`); a blank input inherits the file value. The repository Actions variable `SEC_UA`, when set, overrides the SEC User-Agent. The workflow resolves controls with the same `resolveControls` the command line uses and only ever commits `api/parametric`.
+The **Update Parametric ETF data** workflow runs weekly and on demand. It exposes the most common controls as manual inputs and accepts every other control through the `advanced` JSON input (for example `{"STORE_RAW_DOWNLOADS":"true","CATALOG_URL":"https://..."}`); a blank input inherits the file value. the repository secret `SEC_UA`, when set, overrides the SEC User-Agent. The workflow resolves controls with the same `resolveControls` the command line uses and only ever commits `api/parametric`.
 
 ### Data sources
 
@@ -143,7 +143,7 @@ Caveats:
 | `HISTORY_PAGE_SIZE` | `1000` | Rows in each generated daily-history JSON page (integer >= 1) |
 | `MAX_RETRIES` | `2` | Retries after the initial request (integer >= 1); 403/408/425/429/5xx are retried with backoff, other HTTP errors fail promptly |
 | `HISTORY_RANGE` | `max` | Yahoo history window: `max` or `Ny`, for example `5y`; it sets the request's `period1`; a window keeps the older published history and distributions (rescaled by the overlapping days), and a window that does not join them keeps the published history |
-| `SEC_UA` | `daggerok ETF feed daggerok@gmail.com` | SEC User-Agent with a contact, as SEC policy requires; redacted in logs. The `SEC_UA` repository variable overrides it |
+| `SEC_UA` | the line of `~/.config/daggerok/sec-ua` | SEC User-Agent with your contact (`<your name> <your email>`); SEC policy requires automated tools to declare one. Never in a repo file. Order: the environment variable `SEC_UA` (your shell; in the workflow the repository secret `SEC_UA`, masked, passed only to the updater step, never a workflow input), else the one line of `~/.config/daggerok/sec-ua` (outside every repo: the first run of `investments/scripts/update-data.sh` asks for it once and saves it there), else blank: no request reaches SEC EDGAR, the EDGAR fallback is skipped with one `[ notice   ]` line and the published data is kept. Redacted in logs |
 | `SKIP_YAHOO` | `false` | Keep previous history and dividends |
 | `SKIP_ISSUER` | `false` | Never contact the issuer (catalog and product data); SEC EDGAR and Yahoo carry the fund; cached data is never deleted |
 | `EDGAR_FALLBACK` | `true` | Read SEC EDGAR for the fund: N-PORT-P holdings, net assets and monthly returns, and the 497K fees and inception date. `false` disables every SEC read (then only the issuer and Yahoo can refresh a fund) |
