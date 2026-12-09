@@ -2,7 +2,7 @@
  "ticker": "PHEQ",
  "page": 1,
  "pageSize": 1000,
- "totalRows": 786,
+ "totalRows": 787,
  "headers": [
   "Date",
   "Close",
@@ -4725,6 +4725,12 @@
    "Close": "34.298",
    "Adj Close": "34.3",
    "Volume": "35900"
+  },
+  {
+   "Date": "Dec 08 2026",
+   "Close": "34.464001",
+   "Adj Close": "34.46",
+   "Volume": "27696"
   }
  ]
 }
