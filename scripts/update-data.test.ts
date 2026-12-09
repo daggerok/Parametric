@@ -263,7 +263,7 @@ const NO_DERIVED = { asOfDate: '', ytd: null, yr1: null, cagr3y: null, cagr5y: n
 // ---------------------------------------------------------------------------
 
 function runScript(args: string[], env: Record<string, string> = {}) {
-  return Bun.spawnSync([SCRIPT, ...args], { env: { PATH: process.env.PATH ?? '', TZ: 'UTC', ...env }, stdout: 'pipe', stderr: 'pipe' });
+  return Bun.spawnSync([SCRIPT, ...args], { env: { NODE_ENV: 'test', PATH: process.env.PATH ?? '', TZ: 'UTC', ...env }, stdout: 'pipe', stderr: 'pipe' });
 }
 
 describe('controls', () => {
@@ -296,7 +296,7 @@ describe('controls', () => {
     expect(config).toMatchObject({
       tickers: [], maxFetches: 0, requestSleep: 3, concurrency: 1, maxRetries: 2, holdingsPageSize: 250, historyPageSize: 1000,
       historyRange: 'max', skipIssuer: false, skipYahoo: false, edgarFallback: true, storeRawDownloads: false,
-      catalogUrl: 'https://www.eatonvance.com/products/etfs.html', secUa: 'daggerok ETF feed daggerok@gmail.com',
+      catalogUrl: 'https://www.eatonvance.com/products/etfs.html', secUa: '',
     });
     expect(config.aumRange).toBeUndefined();
     expect(file.SEC_UA).toBe(readConfig({}).secUa);
@@ -419,7 +419,7 @@ describe('controls 3', () => {
     expect(run.exitCode).toBe(0);
     const out = run.stdout.toString();
     expect(out).toContain('SEC_UA=<redacted>');
-    expect(out).not.toContain('daggerok@gmail.com');
+    expect(out).not.toContain('test@invalid.test');
     for (const name of CONTROL_NAMES) expect(out).toContain(name);
     const custom = runScript(['--help'], { TICKERS: 'PAPI', MAX_RETRIES: '4' }).stdout.toString();
     expect(custom).toContain('TICKERS=PAPI');
@@ -920,7 +920,7 @@ function withSandbox(body: (box: Sandbox) => void): void {
       const result = Bun.spawnSync([process.execPath, '--preload', join(dir, 'preload.ts'), script], {
         cwd: dir, stdout: 'pipe', stderr: 'pipe',
         env: {
-          PATH: process.env.PATH ?? '', TZ: 'UTC', MOCK_FIXTURES: join(dir, 'fixtures.json'), MOCK_FAIL: JSON.stringify(fail),
+          NODE_ENV: 'test', PATH: process.env.PATH ?? '', TZ: 'UTC', MOCK_FIXTURES: join(dir, 'fixtures.json'), MOCK_FAIL: JSON.stringify(fail),
           REQUEST_SLEEP: '0', MAX_RETRIES: '1', CONCURRENCY: '2', EDGAR_FALLBACK: 'false', USE_SYSTEM_CA: 'false', ...env,
         },
       });
