@@ -1366,6 +1366,34 @@ describe('pipeline 4', () => {
       expect(lines(run().stdout)).toEqual(['NEW FUNDS: PEPS']);
     });
   });
+
+  test('a chart that does not join is asked once more from the last published day minus 10 days: not joined twice keeps the history and updates the fund', () => {
+    withSandbox(({ run, files, freeze }) => {
+      const day = (daysAgo: number): number => Math.floor(Date.now() / 86_400_000 - daysAgo) * 86_400 + 48_600;
+      const full = { timestamp: [day(3 * 365 + 30), day(30), day(20)], close: [21, 26, 31], adjclose: [20.02, 25.98, 30] };
+      expect(run({ TICKERS: 'PAPI', MOCK_CHART: JSON.stringify(full) }).exitCode).toBe(0);
+      const first = files();
+      freeze();
+      // Yahoo answers ONE bar 13 days after the last published day, the retry too: no overlap twice; the issuer market price changes
+      const lone = { timestamp: [day(7)], close: [32], adjclose: [31] };
+      const pricing = JSON.stringify(API_FILES.pricing).replace(' 26.48 ', ' 26.60 ');
+      const log = join(tmpdir(), `parametric-chart-join-${process.pid}.log`);
+      try {
+        const result = run({ TICKERS: 'PAPI', MOCK_LOG: log, MOCK_CHART: JSON.stringify(lone), MOCK_API: JSON.stringify({ 'en-pricing': pricing }) });
+        expect(result.exitCode).toBe(0);
+        const lines = result.stderr.split('\n').filter((line) => line.startsWith('[ chart    ] PAPI:'));
+        expect(lines).toHaveLength(1);
+        expect(lines[0]).toContain('kept the published history');
+        const from = day(20) - 48_600 - 10 * 86_400; // last published day minus 10 days, epoch seconds
+        expect(readFileSync(log, 'utf8').split('\n').some((url) => url.includes('/chart/PAPI?') && url.includes(`period1=${from}&`))).toBe(true);
+      } finally {
+        rmSync(log, { force: true });
+      }
+      const after = files();
+      expect(after['funds/PAPI/history/001.json']).toBe(first['funds/PAPI/history/001.json']);
+      expect(after['funds/PAPI/meta.json']).not.toBe(first['funds/PAPI/meta.json']);
+    });
+  });
 });
 
 // ---------------------------------------------------------------------------
