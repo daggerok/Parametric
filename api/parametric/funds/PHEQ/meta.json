@@ -30,43 +30,43 @@
   "display": "0.29%",
   "grossDisplay": "0.29%",
   "netDisplay": "0.29%",
-  "asOf": "Dec 08 2026",
+  "asOf": "Dec 09 2026",
   "source": "official Eaton Vance / MSIM product data (net and gross expense ratio; terValue is the net ratio)"
  },
  "nav": {
-  "display": "$34.45",
-  "value": 34.4469,
-  "asOfDate": "2026-12-08",
+  "display": "$34.41",
+  "value": 34.4147,
+  "asOfDate": "2026-12-09",
   "source": "official Eaton Vance / MSIM product data (pricing)"
  },
  "marketPrice": {
-  "display": "$34.46",
-  "value": 34.46,
-  "asOfDate": "2026-12-08",
+  "display": "$34.40",
+  "value": 34.4,
+  "asOfDate": "2026-12-09",
   "source": "official Eaton Vance / MSIM product data (market price)"
  },
  "premiumDiscount": {
-  "display": "0.04%",
-  "value": 0.04,
-  "asOfDate": "2026-12-08",
+  "display": "-0.04%",
+  "value": -0.04,
+  "asOfDate": "2026-12-09",
   "source": "computed from the issuer NAV and market price of the same date",
-  "amount": 0.01
+  "amount": -0.01
  },
  "bidAskSpread": {
-  "display": "0.29%",
-  "value": 0.29,
-  "asOfDate": "2026-12-08",
+  "display": "0.30%",
+  "value": 0.3,
+  "asOfDate": "2026-12-09",
   "source": "official Eaton Vance / MSIM product data (median bid/ask spread)"
  },
  "aum": {
-  "display": "$149.84 M",
-  "value": 149844015,
-  "asOfDate": "Dec 08 2026",
+  "display": "$149.70 M",
+  "value": 149703945,
+  "asOfDate": "Dec 09 2026",
   "source": "derived: shares outstanding x NAV (the issuer publishes no net assets figure)"
  },
  "yields": {
-  "dividendYield": 0.56,
-  "dividendYieldText": "0.56%",
+  "dividendYield": 0.57,
+  "dividendYieldText": "0.57%",
   "dividendYieldBasis": "indicated",
   "dividendYieldKind": "indicated (latest distribution x payments per year / market price)",
   "secYield": 0.86,
@@ -182,8 +182,8 @@
    "history/001.json"
   ],
   "pageSize": 1000,
-  "totalRows": 788,
-  "asOf": "Dec 09 2026",
+  "totalRows": 789,
+  "asOf": "Dec 10 2026",
   "source": "Yahoo Finance public chart API (adjusted close)"
  }
 }
