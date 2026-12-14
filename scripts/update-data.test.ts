@@ -924,7 +924,8 @@ function withSandbox(body: (box: Sandbox) => void): void {
           REQUEST_SLEEP: '0', MAX_RETRIES: '1', CONCURRENCY: '2', EDGAR_FALLBACK: 'false', USE_SYSTEM_CA: 'false', ...env,
         },
       });
-      return { exitCode: result.exitCode ?? -1, stderr: result.stderr.toString(), stdout: result.stdout.toString() };
+      const strip = (text: string) => text.replace(/^\[[^ \]\n][^\]\n]*\] ?/gm, '');
+      return { exitCode: result.exitCode ?? -1, stderr: strip(result.stderr.toString()), stdout: strip(result.stdout.toString()) };
     };
     body({ dir, run, files, freeze, rewritten });
   } finally {
@@ -1026,7 +1027,7 @@ describe('pipeline', () => {
       const before = readFileSync(state, 'utf8');
       const bounded = run({ TICKERS: 'PEPS', MAX_FETCHES: '1' });
       expect(bounded.exitCode).toBe(0);
-      expect(bounded.stdout).toContain('[ cursor   ] TICKERS run: cursor untouched');
+      expect(bounded.stdout).toContain('[ cursor    ] TICKERS run: cursor untouched');
       expect(readFileSync(state, 'utf8')).toBe(before);
       expect(run({ TICKERS: 'PEPS' }).exitCode).toBe(0);
       expect(readFileSync(state, 'utf8')).toBe(before);
@@ -1157,7 +1158,7 @@ describe('pipeline 2', () => {
       const summary = join(dir, 'summary.md');
       const closed = run({ TICKERS: 'PAPI', EDGAR_FALLBACK: 'true', MOCK_LOG: log, GITHUB_STEP_SUMMARY: summary });
       expect(closed.exitCode).toBe(0);
-      expect(closed.stdout).toContain('[ closed   ] PAPI');
+      expect(closed.stdout).toContain('[ closed    ] PAPI');
       expect(readFileSync(summary, 'utf8')).toContain('- failed: 0');
       const requests = readFileSync(log, 'utf8').split('\n').filter(Boolean);
       expect(requests.length).toBeGreaterThan(0); // the catalog was read
@@ -1176,7 +1177,7 @@ describe('pipeline 2', () => {
       freeze();
       const rerun = run({ EDGAR_FALLBACK: 'true' });
       expect(rerun.exitCode).toBe(0);
-      expect(rerun.stdout).toContain('[ closed   ] PAPI');
+      expect(rerun.stdout).toContain('[ closed    ] PAPI');
       expect(files()).toEqual(after);
       expect(rewritten()).toEqual([]);
     });
@@ -1381,7 +1382,7 @@ describe('pipeline 4', () => {
       try {
         const result = run({ TICKERS: 'PAPI', MOCK_LOG: log, MOCK_CHART: JSON.stringify(lone), MOCK_API: JSON.stringify({ 'en-pricing': pricing }) });
         expect(result.exitCode).toBe(0);
-        const lines = result.stderr.split('\n').filter((line) => line.startsWith('[ chart    ] PAPI:'));
+        const lines = result.stderr.split('\n').filter((line) => line.startsWith('[ chart     ] PAPI:'));
         expect(lines).toHaveLength(1);
         expect(lines[0]).toContain('kept the published history');
         const from = day(20) - 48_600 - 10 * 86_400; // last published day minus 10 days, epoch seconds
@@ -1473,13 +1474,13 @@ describe('network 2', () => {
     });
     configureProxyGate(0);
     const config = { maxRetries: 1, secUa: 'test ua' } as any;
-    const payload = await withRequestLane(0, () => fetchSecJson('https://www.sec.gov/files/company_tickers_mf.json', '[ edgar    ] test table', config));
+    const payload = await withRequestLane(0, () => fetchSecJson('https://www.sec.gov/files/company_tickers_mf.json', '[ edgar     ] test table', config));
     expect(payload).toEqual({ fields: ['cik', 'seriesId', 'classId', 'symbol'], data: [[1676326, 'S000082252', 'C000245536', 'PAPI']] });
     expect(calls).toEqual(['https://www.sec.gov/files/company_tickers_mf.json', 'https://r.jina.ai/https://www.sec.gov/files/company_tickers_mf.json']);
     expect(headers[1]['X-Return-Format']).toBeUndefined();
     calls.length = 0;
     headers.length = 0;
-    await withRequestLane(0, () => fetchSecText('https://www.sec.gov/Archives/edgar/data/1676326/x/primary_doc.xml', '[ edgar    ] test nport', config, 'xml'));
+    await withRequestLane(0, () => fetchSecText('https://www.sec.gov/Archives/edgar/data/1676326/x/primary_doc.xml', '[ edgar     ] test nport', config, 'xml'));
     expect(calls).toEqual(['https://r.jina.ai/https://www.sec.gov/Archives/edgar/data/1676326/x/primary_doc.xml']);
     expect(headers[0]['X-Return-Format']).toBe('html');
   });
