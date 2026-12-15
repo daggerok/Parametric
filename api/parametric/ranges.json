@@ -1,13 +1,13 @@
 {
 "schemaVersion": 1,
-"generatedAt": "2026-12-14T22:52:20Z",
+"generatedAt": "2026-12-15T06:15:32Z",
 "basis": "Close",
 "source": "Yahoo Finance public chart API (split-adjusted daily close)",
 "windows": ["1W","1M","1Q","6M","1Y","2Y","3Y","5Y","10Y"],
 "counts": {"symbols":3},
 "ranges": {
 "PAPI": {"asOf":"2026-12-14","close":27,"since":"2023-10-19","low":[27,27,26.28,26.28,25.784,23.57,23.57,null,null],"high":[28.14,28.55,28.85,28.85,28.85,28.85,28.85,null,null]},
-"PEPS": {"asOf":"2026-12-14","close":30.0334,"since":"2025-04-22","low":[30.0334,29.345,29.345,29.345,27.136,null,null,null,null],"high":[31.203,31.874,33.7,33.7,33.7,null,null,null,null]},
-"PHEQ": {"asOf":"2026-12-14","close":33.5151,"since":"2023-10-19","low":[33.5151,33.2,33.2,33.2,31.47,26.618,25.84,null,null],"high":[34.464,34.96,35.855,35.855,35.855,35.855,35.855,null,null]}
+"PEPS": {"asOf":"2026-12-14","close":30.033,"since":"2025-04-22","low":[30.033,29.345,29.345,29.345,27.136,null,null,null,null],"high":[31.203,31.874,33.7,33.7,33.7,null,null,null,null]},
+"PHEQ": {"asOf":"2026-12-14","close":33.515,"since":"2023-10-19","low":[33.515,33.2,33.2,33.2,31.47,26.618,25.84,null,null],"high":[34.464,34.96,35.855,35.855,35.855,35.855,35.855,null,null]}
 }
 }
