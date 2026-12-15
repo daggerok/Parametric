@@ -4,7 +4,7 @@
 import { afterEach, beforeEach, describe, expect, test } from 'bun:test';
 import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, utimesSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { basename, join } from 'node:path';
 import {
   CLOSED_FUNDS, CONTROL_NAMES, PARAMETRIC_FUND_SLUGS, PARAMETRIC_PRODUCT_IDS, annualizedToTotal, batchSelection, chartUrl, cleanHoldingTicker,
   configureProxyGate, createRequestGate, cursorScope, deriveCatalogMetrics, eftsSearchUrl, fetchSecJson, fetchSecText, fetchWithRetry,
@@ -926,7 +926,8 @@ function withSandbox(body: (box: Sandbox) => void): void {
           REQUEST_SLEEP: '0', MAX_RETRIES: '1', CONCURRENCY: '2', EDGAR_FALLBACK: 'false', USE_SYSTEM_CA: 'false', ...env,
         },
       });
-      const strip = (text: string) => text.replace(/^\[[^ \]\n][^\]\n]*\] ?/gm, '');
+      const repoColumn = `${basename(dir).padEnd(14)}  `;
+      const strip = (text: string) => text.replace(/^.*$/gm, (line) => (line.startsWith(repoColumn) ? line.slice(repoColumn.length) : line));
       return { exitCode: result.exitCode ?? -1, stderr: strip(result.stderr.toString()), stdout: strip(result.stdout.toString()) };
     };
     body({ dir, run, files, freeze, rewritten });
@@ -1029,7 +1030,7 @@ describe('pipeline', () => {
       const before = readFileSync(state, 'utf8');
       const bounded = run({ TICKERS: 'PEPS', MAX_FETCHES: '1' });
       expect(bounded.exitCode).toBe(0);
-      expect(bounded.stdout).toMatch(/^\[ {11}\] {8}cursor {4}TICKERS run: cursor untouched/m);
+      expect(bounded.stdout).toMatch(/^ {18}cursor {4}TICKERS run: cursor untouched/m);
       expect(readFileSync(state, 'utf8')).toBe(before);
       expect(run({ TICKERS: 'PEPS' }).exitCode).toBe(0);
       expect(readFileSync(state, 'utf8')).toBe(before);
@@ -1160,7 +1161,7 @@ describe('pipeline 2', () => {
       const summary = join(dir, 'summary.md');
       const closed = run({ TICKERS: 'PAPI', EDGAR_FALLBACK: 'true', MOCK_LOG: log, GITHUB_STEP_SUMMARY: summary });
       expect(closed.exitCode).toBe(0);
-      expect(closed.stdout).toMatch(/^\[ {11}\] {8}closed {4}PAPI/m);
+      expect(closed.stdout).toMatch(/^ {18}closed {4}PAPI/m);
       expect(readFileSync(summary, 'utf8')).toContain('- failed: 0');
       const requests = readFileSync(log, 'utf8').split('\n').filter(Boolean);
       expect(requests.length).toBeGreaterThan(0); // the catalog was read
@@ -1179,7 +1180,7 @@ describe('pipeline 2', () => {
       freeze();
       const rerun = run({ EDGAR_FALLBACK: 'true' });
       expect(rerun.exitCode).toBe(0);
-      expect(rerun.stdout).toMatch(/^\[ {11}\] {8}closed {4}PAPI/m);
+      expect(rerun.stdout).toMatch(/^ {18}closed {4}PAPI/m);
       expect(files()).toEqual(after);
       expect(rewritten()).toEqual([]);
     });
@@ -1219,7 +1220,7 @@ describe('pipeline 3', () => {
       };
       const second = run({ MOCK_API: JSON.stringify(partial) });
       expect(second.exitCode).toBe(0);
-      expect(second.stdout.split('\n').filter((line) => /^\[ {11}\] {8}kept {6}/.test(line))).toHaveLength(3); // one notice per fund
+      expect(second.stdout.split('\n').filter((line) => /^ {18}kept {6}/.test(line))).toHaveLength(3); // one notice per fund
       expect(second.stdout).toContain('kept the published pricing, returns, yields, distribution');
       expect(files()).toEqual(published); // pricing with its date, SEC yield, returns with basis and performanceAsOf, distributions: unchanged
       expect(rewritten()).toEqual([]);
@@ -1231,7 +1232,7 @@ describe('pipeline 3', () => {
       };
       const third = run({ TICKERS: 'PAPI', MOCK_API: JSON.stringify(absent) });
       expect(third.exitCode).toBe(0);
-      expect(third.stdout).not.toMatch(/^\[ {11}\] {8}kept {6}/m);
+      expect(third.stdout).not.toMatch(/^ {18}kept {6}/m);
       const row = indexRows(files()).find((item) => item.ticker === 'PAPI');
       expect(row.metrics).toMatchObject({ secYield: null, ytd: 7.63, tr1y: null, returnsBasis: expect.stringContaining('official'), performanceAsOf: '2026-09-30' });
       expect(JSON.parse(files()['funds/PAPI/meta.json']).premiumDiscount.amount).toBeNull();
@@ -1361,7 +1362,7 @@ describe('pipeline 4', () => {
       writeFileSync(indexFile, JSON.stringify(index));
       for (const ticker of ['PAPI', 'PEPS']) rmSync(join(dir, 'api/parametric/funds', ticker), { recursive: true, force: true });
       const summary = join(dir, 'summary.md');
-      const lines = (stdout: string): string[] => stdout.split('\n').map((line) => line.replace(/^\[ {11}\] +/, '')).filter((line) => line.startsWith('NEW FUNDS'));
+      const lines = (stdout: string): string[] => stdout.split('\n').map((line) => line.replace(/^ +/, '')).filter((line) => line.startsWith('NEW FUNDS'));
       const pepsDown = [...issuerFailure('PEPS'), 'chart/PEPS'];
       expect(lines(run({ GITHUB_STEP_SUMMARY: summary }, pepsDown).stdout)).toEqual(['NEW FUNDS: PAPI', 'NEW FUNDS (not published yet): PEPS']);
       expect(readFileSync(summary, 'utf8')).toContain('### NEW FUNDS\n\nNEW FUNDS: PAPI\nNEW FUNDS (not published yet): PEPS\n');
@@ -1384,7 +1385,7 @@ describe('pipeline 4', () => {
       try {
         const result = run({ TICKERS: 'PAPI', MOCK_LOG: log, MOCK_CHART: JSON.stringify(lone), MOCK_API: JSON.stringify({ 'en-pricing': pricing }) });
         expect(result.exitCode).toBe(0);
-        const lines = result.stderr.split('\n').filter((line) => /^\[ {11}\] {8}chart {5}PAPI:/.test(line));
+        const lines = result.stderr.split('\n').filter((line) => /^ {18}chart {5}PAPI:/.test(line));
         expect(lines).toHaveLength(1);
         expect(lines[0]).toContain('kept the published history');
         const from = day(20) - 48_600 - 10 * 86_400; // last published day minus 10 days, epoch seconds
