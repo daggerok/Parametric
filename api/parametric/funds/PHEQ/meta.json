@@ -30,38 +30,38 @@
   "display": "0.29%",
   "grossDisplay": "0.29%",
   "netDisplay": "0.29%",
-  "asOf": "Dec 11 2026",
+  "asOf": "Dec 14 2026",
   "source": "official Eaton Vance / MSIM product data (net and gross expense ratio; terValue is the net ratio)"
  },
  "nav": {
-  "display": "$33.70",
-  "value": 33.7047,
-  "asOfDate": "2026-12-11",
+  "display": "$33.41",
+  "value": 33.4071,
+  "asOfDate": "2026-12-14",
   "source": "official Eaton Vance / MSIM product data (pricing)"
  },
  "marketPrice": {
-  "display": "$33.74",
-  "value": 33.74,
-  "asOfDate": "2026-12-11",
+  "display": "$33.52",
+  "value": 33.52,
+  "asOfDate": "2026-12-14",
   "source": "official Eaton Vance / MSIM product data (market price)"
  },
  "premiumDiscount": {
-  "display": "0.10%",
-  "value": 0.1,
-  "asOfDate": "2026-12-11",
+  "display": "0.34%",
+  "value": 0.34,
+  "asOfDate": "2026-12-14",
   "source": "computed from the issuer NAV and market price of the same date",
-  "amount": 0.04
+  "amount": 0.11
  },
  "bidAskSpread": {
   "display": "0.30%",
   "value": 0.3,
-  "asOfDate": "2026-12-11",
+  "asOfDate": "2026-12-14",
   "source": "official Eaton Vance / MSIM product data (median bid/ask spread)"
  },
  "aum": {
-  "display": "$149.99 M",
-  "value": 149985915,
-  "asOfDate": "Dec 11 2026",
+  "display": "$143.65 M",
+  "value": 143650530,
+  "asOfDate": "Dec 14 2026",
   "source": "derived: shares outstanding x NAV (the issuer publishes no net assets figure)"
  },
  "yields": {
