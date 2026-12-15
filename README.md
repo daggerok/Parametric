@@ -161,6 +161,7 @@ The data schedule of the workflow: it starts every workday at 8:13, 12:14, 16:24
 ### Examples
 
 ```bash
+./scripts/update-data.ts -l 3   # for tests: 3 funds, same as MAX_FETCHES=3
 TICKERS="PAPI PHEQ PEPS" ./scripts/update-data.ts
 CONCURRENCY=15 REQUEST_SLEEP=3 ./scripts/update-data.ts
 MAX_FETCHES=3 ./scripts/update-data.ts
