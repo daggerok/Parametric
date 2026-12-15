@@ -18,6 +18,7 @@ import {
   sourceGate, withRequestLane, ISSUER_UA, indexRowFromMeta, retainIssuerSections, closedFund,
   chartDaysFromRows, nportNewestFirst, nportIsFresh, parseNportFeed, nportSeriesFeedUrl, nportTickers, nportNameKey, nportHoldingsSheet,
   parseNportMonthlyReturns, parseNportDesignatedIndex, toIsoDate,
+  cliFlags, CLI_FLAGS_HELP,
 } from './update-data';
 
 const ROOT = new URL('../', import.meta.url);
@@ -321,6 +322,7 @@ describe('controls', () => {
       }
     }
   });
+  test('cli flags set their env vars', () => { expect(cliFlags(['-l', '3', '-p', '2']).env).toEqual({ MAX_FETCHES: '3', CONCURRENCY: '2' }); expect(CLI_FLAGS_HELP).toContain('--limit'); expect(CLI_FLAGS_HELP).toContain('for tests'); });
 });
 
 describe('controls 2', () => {
