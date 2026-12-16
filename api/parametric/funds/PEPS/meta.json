@@ -167,7 +167,7 @@
   ],
   "pageSize": 1000,
   "totalRows": 416,
-  "asOf": "Dec 15 2026",
+  "asOf": "Dec 14 2026",
   "source": "Yahoo Finance public chart API (adjusted close)"
  }
 }
