@@ -1030,7 +1030,7 @@ describe('pipeline', () => {
       const before = readFileSync(state, 'utf8');
       const bounded = run({ TICKERS: 'PEPS', MAX_FETCHES: '1' });
       expect(bounded.exitCode).toBe(0);
-      expect(bounded.stdout).toMatch(/^ {18}cursor {4}TICKERS run: cursor untouched/m);
+      expect(bounded.stdout).toMatch(/^ {17}cursor {4}TICKERS run: cursor untouched/m);
       expect(readFileSync(state, 'utf8')).toBe(before);
       expect(run({ TICKERS: 'PEPS' }).exitCode).toBe(0);
       expect(readFileSync(state, 'utf8')).toBe(before);
@@ -1161,7 +1161,7 @@ describe('pipeline 2', () => {
       const summary = join(dir, 'summary.md');
       const closed = run({ TICKERS: 'PAPI', EDGAR_FALLBACK: 'true', MOCK_LOG: log, GITHUB_STEP_SUMMARY: summary });
       expect(closed.exitCode).toBe(0);
-      expect(closed.stdout).toMatch(/^ {18}closed {4}PAPI/m);
+      expect(closed.stdout).toMatch(/^ {17}closed {4}PAPI/m);
       expect(readFileSync(summary, 'utf8')).toContain('- failed: 0');
       const requests = readFileSync(log, 'utf8').split('\n').filter(Boolean);
       expect(requests.length).toBeGreaterThan(0); // the catalog was read
@@ -1180,7 +1180,7 @@ describe('pipeline 2', () => {
       freeze();
       const rerun = run({ EDGAR_FALLBACK: 'true' });
       expect(rerun.exitCode).toBe(0);
-      expect(rerun.stdout).toMatch(/^ {18}closed {4}PAPI/m);
+      expect(rerun.stdout).toMatch(/^ {17}closed {4}PAPI/m);
       expect(files()).toEqual(after);
       expect(rewritten()).toEqual([]);
     });
@@ -1220,7 +1220,7 @@ describe('pipeline 3', () => {
       };
       const second = run({ MOCK_API: JSON.stringify(partial) });
       expect(second.exitCode).toBe(0);
-      expect(second.stdout.split('\n').filter((line) => /^ {18}kept {6}/.test(line))).toHaveLength(3); // one notice per fund
+      expect(second.stdout.split('\n').filter((line) => /^ {17}kept {6}/.test(line))).toHaveLength(3); // one notice per fund
       expect(second.stdout).toContain('kept the published pricing, returns, yields, distribution');
       expect(files()).toEqual(published); // pricing with its date, SEC yield, returns with basis and performanceAsOf, distributions: unchanged
       expect(rewritten()).toEqual([]);
@@ -1232,7 +1232,7 @@ describe('pipeline 3', () => {
       };
       const third = run({ TICKERS: 'PAPI', MOCK_API: JSON.stringify(absent) });
       expect(third.exitCode).toBe(0);
-      expect(third.stdout).not.toMatch(/^ {18}kept {6}/m);
+      expect(third.stdout).not.toMatch(/^ {17}kept {6}/m);
       const row = indexRows(files()).find((item) => item.ticker === 'PAPI');
       expect(row.metrics).toMatchObject({ secYield: null, ytd: 7.63, tr1y: null, returnsBasis: expect.stringContaining('official'), performanceAsOf: '2026-09-30' });
       expect(JSON.parse(files()['funds/PAPI/meta.json']).premiumDiscount.amount).toBeNull();
@@ -1385,7 +1385,7 @@ describe('pipeline 4', () => {
       try {
         const result = run({ TICKERS: 'PAPI', MOCK_LOG: log, MOCK_CHART: JSON.stringify(lone), MOCK_API: JSON.stringify({ 'en-pricing': pricing }) });
         expect(result.exitCode).toBe(0);
-        const lines = result.stderr.split('\n').filter((line) => /^ {18}chart {5}PAPI:/.test(line));
+        const lines = result.stderr.split('\n').filter((line) => /^ {17}chart {5}PAPI:/.test(line));
         expect(lines).toHaveLength(1);
         expect(lines[0]).toContain('kept the published history');
         const from = day(20) - 48_600 - 10 * 86_400; // last published day minus 10 days, epoch seconds
