@@ -926,7 +926,7 @@ function withSandbox(body: (box: Sandbox) => void): void {
           REQUEST_SLEEP: '0', MAX_RETRIES: '1', CONCURRENCY: '2', EDGAR_FALLBACK: 'false', USE_SYSTEM_CA: 'false', ...env,
         },
       });
-      const repoColumn = `${basename(dir).padEnd(14)}  `;
+      const repoColumn = `${basename(dir).padEnd(14)} `;
       const strip = (text: string) => text.replace(/^.*$/gm, (line) => (line.startsWith(repoColumn) ? line.slice(repoColumn.length) : line));
       return { exitCode: result.exitCode ?? -1, stderr: strip(result.stderr.toString()), stdout: strip(result.stdout.toString()) };
     };
