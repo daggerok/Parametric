@@ -30,48 +30,48 @@
   "display": "0.29%",
   "grossDisplay": "0.29%",
   "netDisplay": "0.29%",
-  "asOf": "Dec 15 2026",
+  "asOf": "Dec 16 2026",
   "source": "official Eaton Vance / MSIM product data (net and gross expense ratio; terValue is the net ratio)"
  },
  "nav": {
-  "display": "$26.51",
-  "value": 26.514,
-  "asOfDate": "2026-12-15",
+  "display": "$26.56",
+  "value": 26.5586,
+  "asOfDate": "2026-12-16",
   "source": "official Eaton Vance / MSIM product data (pricing)"
  },
  "marketPrice": {
-  "display": "$26.60",
-  "value": 26.6,
-  "asOfDate": "2026-12-15",
+  "display": "$26.64",
+  "value": 26.64,
+  "asOfDate": "2026-12-16",
   "source": "official Eaton Vance / MSIM product data (market price)"
  },
  "premiumDiscount": {
-  "display": "0.32%",
-  "value": 0.32,
-  "asOfDate": "2026-12-15",
+  "display": "0.31%",
+  "value": 0.31,
+  "asOfDate": "2026-12-16",
   "source": "computed from the issuer NAV and market price of the same date",
-  "amount": 0.09
+  "amount": 0.08
  },
  "bidAskSpread": {
   "display": "0.29%",
   "value": 0.29,
-  "asOfDate": "2026-12-15",
+  "asOfDate": "2026-12-16",
   "source": "official Eaton Vance / MSIM product data (median bid/ask spread)"
  },
  "aum": {
-  "display": "$579.33 M",
-  "value": 579330900,
-  "asOfDate": "Dec 15 2026",
+  "display": "$584.29 M",
+  "value": 584289200,
+  "asOfDate": "Dec 16 2026",
   "source": "derived: shares outstanding x NAV (the issuer publishes no net assets figure)"
  },
  "yields": {
-  "dividendYield": 7.13,
-  "dividendYieldText": "7.13%",
+  "dividendYield": 7.12,
+  "dividendYieldText": "7.12%",
   "dividendYieldBasis": "indicated",
   "dividendYieldKind": "indicated (latest distribution x payments per year / market price)",
-  "secYield": 2.91,
-  "secYieldText": "2.91%",
-  "secYieldKind": "30-day SEC yield as published by eatonvance.com, as of Dec 14 2026"
+  "secYield": 2.96,
+  "secYieldText": "2.96%",
+  "secYieldKind": "30-day SEC yield as published by eatonvance.com, as of Dec 15 2026"
  },
  "returns": {
   "derivedFrom": "official Eaton Vance / MSIM published returns; month-to-date and history-derived periods use the Yahoo Finance adjusted series",
