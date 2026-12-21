@@ -30,48 +30,48 @@
   "display": "0.29%",
   "grossDisplay": "0.29%",
   "netDisplay": "0.29%",
-  "asOf": "Dec 14 2026",
+  "asOf": "Dec 18 2026",
   "source": "official Eaton Vance / MSIM product data (net and gross expense ratio; terValue is the net ratio)"
  },
  "nav": {
-  "display": "$26.95",
-  "value": 26.9505,
-  "asOfDate": "2026-12-14",
+  "display": "$26.84",
+  "value": 26.8427,
+  "asOfDate": "2026-12-18",
   "source": "official Eaton Vance / MSIM product data (pricing)"
  },
  "marketPrice": {
-  "display": "$27.00",
-  "value": 27,
-  "asOfDate": "2026-12-14",
+  "display": "$26.89",
+  "value": 26.89,
+  "asOfDate": "2026-12-18",
   "source": "official Eaton Vance / MSIM product data (market price)"
  },
  "premiumDiscount": {
   "display": "0.18%",
   "value": 0.18,
-  "asOfDate": "2026-12-14",
+  "asOfDate": "2026-12-18",
   "source": "computed from the issuer NAV and market price of the same date",
   "amount": 0.05
  },
  "bidAskSpread": {
   "display": "0.29%",
   "value": 0.29,
-  "asOfDate": "2026-12-14",
+  "asOfDate": "2026-12-18",
   "source": "official Eaton Vance / MSIM product data (median bid/ask spread)"
  },
  "aum": {
-  "display": "$587.52 M",
-  "value": 587520900,
-  "asOfDate": "Dec 14 2026",
+  "display": "$593.22 M",
+  "value": 593223670,
+  "asOfDate": "Dec 18 2026",
   "source": "derived: shares outstanding x NAV (the issuer publishes no net assets figure)"
  },
  "yields": {
-  "dividendYield": 7.02,
-  "dividendYieldText": "7.02%",
+  "dividendYield": 7.05,
+  "dividendYieldText": "7.05%",
   "dividendYieldBasis": "indicated",
   "dividendYieldKind": "indicated (latest distribution x payments per year / market price)",
-  "secYield": 2.91,
-  "secYieldText": "2.91%",
-  "secYieldKind": "30-day SEC yield as published by eatonvance.com, as of Dec 14 2026"
+  "secYield": 2.94,
+  "secYieldText": "2.94%",
+  "secYieldKind": "30-day SEC yield as published by eatonvance.com, as of Dec 17 2026"
  },
  "returns": {
   "derivedFrom": "official Eaton Vance / MSIM published returns; month-to-date and history-derived periods use the Yahoo Finance adjusted series",
@@ -282,8 +282,8 @@
    "history/001.json"
   ],
   "pageSize": 1000,
-  "totalRows": 792,
-  "asOf": "Dec 14 2026",
+  "totalRows": 795,
+  "asOf": "Dec 18 2026",
   "source": "Yahoo Finance public chart API (adjusted close)"
  }
 }

@@ -2,7 +2,7 @@
  "ticker": "PAPI",
  "page": 1,
  "pageSize": 1000,
- "totalRows": 792,
+ "totalRows": 795,
  "headers": [
   "Date",
   "Close",
@@ -4760,7 +4760,25 @@
    "Date": "Dec 15 2026",
    "Close": "26.6",
    "Adj Close": "26.6",
-   "Volume": "140220"
+   "Volume": "140200"
+  },
+  {
+   "Date": "Dec 16 2026",
+   "Close": "26.639999",
+   "Adj Close": "26.64",
+   "Volume": "145800"
+  },
+  {
+   "Date": "Dec 17 2026",
+   "Close": "26.75",
+   "Adj Close": "26.75",
+   "Volume": "168300"
+  },
+  {
+   "Date": "Dec 18 2026",
+   "Close": "26.889999",
+   "Adj Close": "26.89",
+   "Volume": "323900"
   }
  ]
 }
