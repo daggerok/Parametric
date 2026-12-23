@@ -2,7 +2,7 @@
  "ticker": "PAPI",
  "page": 1,
  "pageSize": 1000,
- "totalRows": 797,
+ "totalRows": 798,
  "headers": [
   "Date",
   "Close",
@@ -4791,6 +4791,12 @@
    "Close": "27.129999",
    "Adj Close": "27.13",
    "Volume": "189107"
+  },
+  {
+   "Date": "Dec 23 2026",
+   "Close": "26.940001",
+   "Adj Close": "26.94",
+   "Volume": "231716"
   }
  ]
 }
