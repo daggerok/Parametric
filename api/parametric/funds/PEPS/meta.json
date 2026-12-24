@@ -30,45 +30,45 @@
   "display": "0.10%",
   "grossDisplay": "0.29%",
   "netDisplay": "0.10%",
-  "asOf": "Dec 22 2026",
+  "asOf": "Dec 23 2026",
   "source": "official Eaton Vance / MSIM product data (net and gross expense ratio; terValue is the net ratio)"
  },
  "nav": {
-  "display": "$31.19",
-  "value": 31.1898,
-  "asOfDate": "2026-12-22",
+  "display": "$31.29",
+  "value": 31.2867,
+  "asOfDate": "2026-12-23",
   "source": "official Eaton Vance / MSIM product data (pricing)"
  },
  "marketPrice": {
-  "display": "$31.20",
-  "value": 31.2,
-  "asOfDate": "2026-12-22",
+  "display": "$31.23",
+  "value": 31.23,
+  "asOfDate": "2026-12-23",
   "source": "official Eaton Vance / MSIM product data (market price)"
  },
  "premiumDiscount": {
-  "display": "0.03%",
-  "value": 0.03,
-  "asOfDate": "2026-12-22",
+  "display": "-0.18%",
+  "value": -0.18,
+  "asOfDate": "2026-12-23",
   "source": "computed from the issuer NAV and market price of the same date",
-  "amount": 0.01
+  "amount": -0.06
  },
  "bidAskSpread": {
   "display": "0.36%",
   "value": 0.36,
-  "asOfDate": "2026-12-22",
+  "asOfDate": "2026-12-23",
   "source": "official Eaton Vance / MSIM product data (median bid/ask spread)"
  },
  "aum": {
-  "display": "$28.07 M",
-  "value": 28070851.19,
-  "asOfDate": "Dec 22 2026",
+  "display": "$28.16 M",
+  "value": 28158061.29,
+  "asOfDate": "Dec 23 2026",
   "source": "derived: shares outstanding x NAV (the issuer publishes no net assets figure)"
  },
  "yields": {
   "dividendYield": 1.1,
   "dividendYieldText": "1.10%",
   "dividendYieldBasis": "indicated",
-  "dividendYieldKind": "indicated (latest distribution x payments per year / market price)",
+  "dividendYieldKind": "indicated yield computed by the updater: regular distributions of a year / last close (special and old distributions left out)",
   "secYield": 1.1,
   "secYieldText": "1.10%",
   "secYieldKind": "30-day SEC yield as published by eatonvance.com, as of Nov 30 2026"
@@ -148,6 +148,10 @@
    [
     "09/21/2026",
     "0.085493"
+   ],
+   [
+    "12/23/2026",
+    "0.123751"
    ]
   ]
  },
