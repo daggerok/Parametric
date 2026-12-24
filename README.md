@@ -71,12 +71,12 @@ Each fund carries a derived `metrics` object that powers the catalog columns sha
 - `cagr3y` / `cagr5y` / `cagr10y` - published annualized 3Y/5Y/10Y figures -> *CAGR 3Y/5Y/10Y*
 - `tr3y` / `tr5y` / `tr10y` - cumulative 3Y/5Y/10Y figures `(1 + CAGR)^n - 1` -> *TR 3Y/5Y/10Y*
 - `siAnn` - since-inception annualized -> *SI Ann.*
-- `dividendYield` - indicated yield (latest distribution x payments per year / market price), an estimate
+- `dividendYield` - indicated yield (regular distributions of a year / last close), an estimate
 - `dividendYieldBasis` - short code of the definition behind `dividendYield`, `null` exactly when the yield is `null`; it is stored in `meta.yields.dividendYieldBasis` next to the yield, so a retained fund never pairs a new yield with an old code:
 
   | Code | Meaning for Parametric |
   | --- | --- |
-  | `indicated` | latest distribution x payments per year / market price; the only code produced today, the issuer publishes no dividend yield |
+  | `indicated` | regular distributions of a year / last close; the only code produced today, the issuer publishes no dividend yield |
   | `official-other` | a yield published by the issuer (not published today); its definition is not documented |
   | `official-trailing-12m`, `official-distribution-rate`, `computed-trailing-12m` | part of the shared vocabulary, not used by this brand |
 
