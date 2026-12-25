@@ -40,9 +40,9 @@
   "source": "official Eaton Vance / MSIM product data (pricing)"
  },
  "marketPrice": {
-  "display": "$34.95",
-  "value": 34.95,
-  "asOfDate": "2026-12-24",
+  "display": "$34.78",
+  "value": 34.78,
+  "asOfDate": "2026-12-23",
   "source": "official Eaton Vance / MSIM product data (market price)"
  },
  "premiumDiscount": {
@@ -65,8 +65,8 @@
   "source": "derived: shares outstanding x NAV (the issuer publishes no net assets figure)"
  },
  "yields": {
-  "dividendYield": 0.36,
-  "dividendYieldText": "0.36%",
+  "dividendYield": 0.44,
+  "dividendYieldText": "0.44%",
   "dividendYieldBasis": "indicated",
   "dividendYieldKind": "indicated yield computed by the updater: regular distributions of a year / last close (special and old distributions left out)",
   "secYield": 0.86,

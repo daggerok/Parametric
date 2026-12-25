@@ -40,9 +40,9 @@
   "source": "official Eaton Vance / MSIM product data (pricing)"
  },
  "marketPrice": {
-  "display": "$31.34",
-  "value": 31.345,
-  "asOfDate": "2026-12-24",
+  "display": "$31.23",
+  "value": 31.23,
+  "asOfDate": "2026-12-23",
   "source": "official Eaton Vance / MSIM product data (market price)"
  },
  "premiumDiscount": {
@@ -170,8 +170,8 @@
    "history/001.json"
   ],
   "pageSize": 1000,
-  "totalRows": 422,
-  "asOf": "Dec 23 2026",
+  "totalRows": 423,
+  "asOf": "Dec 24 2026",
   "source": "Yahoo Finance public chart API (adjusted close)"
  }
 }

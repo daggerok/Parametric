@@ -40,9 +40,9 @@
   "source": "official Eaton Vance / MSIM product data (pricing)"
  },
  "marketPrice": {
-  "display": "$27.10",
-  "value": 27.1,
-  "asOfDate": "2026-12-24",
+  "display": "$26.95",
+  "value": 26.95,
+  "asOfDate": "2026-12-23",
   "source": "official Eaton Vance / MSIM product data (market price)"
  },
  "premiumDiscount": {
