@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-25T19:19:49Z",
+ "generatedAt": "2026-12-25T21:27:25Z",
  "source": {
   "provider": "Eaton Vance / MSIM product pages (ETF catalog, fund facts, returns and distributions); SEC EDGAR Form N-PORT-P holdings; Yahoo Finance chart API (daily NAV history and dividends)",
   "site": "https://www.eatonvance.com",
@@ -356,8 +356,8 @@
     "cagr5y": null,
     "cagr10y": null,
     "siAnn": 12.79,
-    "dividendYield": 0.44,
-    "dividendYieldText": "0.44%",
+    "dividendYield": 0.83,
+    "dividendYieldText": "0.83%",
     "dividendYieldBasis": "indicated",
     "secYield": 0.86,
     "secYieldText": "0.86%",
@@ -377,7 +377,7 @@
     "sigmaFromMean60d": -0.01,
     "high60d": 35.855,
     "low60d": 33.2,
-    "dividendRate": 0.154,
+    "dividendRate": 0.29,
     "dividendGrowth": -6.07,
     "dividendGrowth3y": null,
     "dividendGrowth5y": null,
