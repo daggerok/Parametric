@@ -40,9 +40,9 @@
   "source": "official Eaton Vance / MSIM product data (pricing)"
  },
  "marketPrice": {
-  "display": "$26.95",
-  "value": 26.95,
-  "asOfDate": "2026-12-23",
+  "display": "$27.10",
+  "value": 27.1,
+  "asOfDate": "2026-12-24",
   "source": "official Eaton Vance / MSIM product data (market price)"
  },
  "premiumDiscount": {
@@ -276,10 +276,10 @@
    "holdings/001.json"
   ],
   "pageSize": 250,
-  "totalRows": 192,
-  "asOfDate": "2026-09-30",
-  "asOf": "Sep 30 2026",
-  "source": "SEC EDGAR Form N-PORT-P (accession 0002071691-26-027957, report period 2026-09-30)"
+  "totalRows": 194,
+  "asOfDate": "2026-12-23",
+  "asOf": "Dec 23 2026",
+  "source": "TradingView"
  },
  "history": {
   "pages": [
