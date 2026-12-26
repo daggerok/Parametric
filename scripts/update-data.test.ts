@@ -1,6 +1,7 @@
 /// <reference types="bun" />
 // Offline tests with small inline samples; no network requests are made here.
 // Groups (same names in every ETF repo): controls, parsing, metrics, pipeline, network.
+import { pathToFileURL } from 'node:url';
 import { afterEach, beforeEach, describe, expect, test } from 'bun:test';
 import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, utimesSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -21,9 +22,9 @@ import {
   cliFlags, CLI_FLAGS_HELP,
 } from './update-data';
 
-const ROOT = new URL('../', import.meta.url);
+const ROOT = new URL('../', pathToFileURL(__filename).href);
 const read = (path: string): string => readFileSync(new URL(path, ROOT), 'utf8');
-const SCRIPT = new URL('./update-data.ts', import.meta.url).pathname;
+const SCRIPT = new URL('./update-data.ts', pathToFileURL(__filename).href).pathname;
 const configFile = (): Record<string, string> => JSON.parse(read('scripts/update-data.config.json'));
 
 // Every test starts from the same process state: fixed time zone, real fetch, default proxy gate, untouched exit code.
@@ -639,7 +640,7 @@ describe('parsing 4', () => {
     expect(edgarSeriesFilingsUrl('S000082252')).toContain('type=497K');
     expect(parseEdgarAtomFilings(ATOM_497K, '497K').map((filing) => filing.accession)).toEqual(['0001133228-26-001031']);
     const documents = parseSubmissionDocuments(SUBMISSIONS, '497K');
-    expect([...documents.keys()]).toEqual(['0001133228-26-001031', '0001104659-26-112235']);
+    expect(Array.from(documents.keys())).toEqual(['0001133228-26-001031', '0001104659-26-112235']);
     expect(filingDocumentUrl('0001676326', '0001133228-26-001031', documents.get('0001133228-26-001031')!)).toBe('https://www.sec.gov/Archives/edgar/data/1676326/000113322826001031/pepietf-efp22532_497k.htm');
   });
 
@@ -879,7 +880,7 @@ function withSandbox(body: (box: Sandbox) => void): void {
     mkdirSync(join(dir, 'scripts'));
     const script = join(dir, 'scripts/update-data.ts');
     copyFileSync(SCRIPT, script);
-    copyFileSync(new URL('./update-data.config.json', import.meta.url).pathname, join(dir, 'scripts/update-data.config.json'));
+    copyFileSync(new URL('./update-data.config.json', pathToFileURL(__filename).href).pathname, join(dir, 'scripts/update-data.config.json'));
     writeFileSync(join(dir, 'preload.ts'), PRELOAD);
     writeFileSync(join(dir, 'fixtures.json'), JSON.stringify({
       catalogUrl: configFile().CATALOG_URL, catalog: CATALOG, yahoo: YAHOO,

@@ -4,7 +4,7 @@ import { readFile as outputReadFile, readdir as outputReadDir } from 'node:fs/pr
 import { createHash as outputCreateHash } from 'node:crypto';
 import { AsyncLocalStorage } from 'node:async_hooks';
 import { join as outputJoin } from 'node:path';
-import { fileURLToPath as outputFileURLToPath } from 'node:url';
+import { fileURLToPath as outputFileURLToPath, pathToFileURL } from 'node:url';
 
 // Console presentation; no changes to provider requests or persisted data.
 /** Presentation only: no requests, writes, filtering, or changes to updater state. */
@@ -96,11 +96,11 @@ function outputConfigEntries(config: Record<string, any>): [string, string][] {
     } else if (['AUM', 'TER', 'DIVIDEND_YIELD', 'SEC_YIELD'].includes(name)) {
       values.set(name, range(value));
     } else {
-      values.set(name, value instanceof Set ? [...value].join(',') || 'all' : Array.isArray(value) ? value.join(',') || 'all' : outputClean(value));
+      values.set(name, value instanceof Set ? Array.from(value).join(',') || 'all' : Array.isArray(value) ? value.join(',') || 'all' : outputClean(value));
     }
   }
   const first = ['MAX_FETCHES', 'REQUEST_SLEEP', 'CONCURRENCY'];
-  return [...values].sort(([a], [b]) => {
+  return Array.from(values).sort(([a], [b]) => {
     const ai = first.indexOf(a), bi = first.indexOf(b);
     return (ai < 0 ? first.length : ai) - (bi < 0 ? first.length : bi) || a.localeCompare(b);
   });
@@ -283,7 +283,7 @@ function outputCreateReporter(root: URL | string, total: number) {
     /** First [ done ] line: the statuses of every fund line this reporter printed. */
     summary(startedAt: number): string {
       const order = ['updated', 'unchanged', 'kept', 'skipped', 'failed'];
-      const statuses = [...order, ...[...tally.keys()].filter(status => !order.includes(status))];
+      const statuses = [...order, ...Array.from(tally.keys()).filter(status => !order.includes(status))];
       return `[ done      ] ${completed} fund${completed === 1 ? '' : 's'}: ${statuses.map(status => `${tally.get(status) ?? 0} ${status}`).join(', ')} in ${((Date.now() - startedAt) / 1000).toFixed(1)}s`;
     },
   };
@@ -326,7 +326,7 @@ const RENDER_PROXY = 'https://r.jina.ai';
 // r.jina.ai anonymous tier allows about 20 requests per minute
 const PROXY_SLEEP_SECONDS = 3.2;
 
-const API_ROOT = new URL('../api/parametric/', import.meta.url);
+const API_ROOT = new URL('../api/parametric/', pathToFileURL(__filename).href);
 const INDEX_FILE = new URL('index.json', API_ROOT);
 const STATE_FILE = new URL('update-state.json', API_ROOT);
 
@@ -453,9 +453,9 @@ export function formatAumDisplay(value: number): string {
 
 function stripHtmlTables(html: string): string {
   const rows: string[] = [];
-  for (const table of String(html).matchAll(/<table\b[\s\S]*?<\/table>/gi)) {
-    for (const row of table[0].matchAll(/<tr\b[\s\S]*?<\/tr>/gi)) {
-      const cells = [...row[0].matchAll(/<t[hd]\b[^>]*>([\s\S]*?)<\/t[hd]>/gi)]
+  for (const table of Array.from(String(html).matchAll(/<table\b[\s\S]*?<\/table>/gi))) {
+    for (const row of Array.from(table[0].matchAll(/<tr\b[\s\S]*?<\/tr>/gi))) {
+      const cells = Array.from(row[0].matchAll(/<t[hd]\b[^>]*>([\s\S]*?)<\/t[hd]>/gi))
         .map((cell) => cleanText(cell[1].replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]+>/g, ' ')));
       if (cells.length) rows.push(`| ${cells.join(' | ')} |`);
     }
@@ -1283,7 +1283,7 @@ export function edgarSeriesFilingsUrl(seriesId: string, count = 10, form = '497K
 // browse-edgar's Atom feed for one series: its newest filings of one form (the 497K list), newest first.
 export function parseEdgarAtomFilings(xml: string, formPrefix: string): EdgarFiling[] {
   const result: EdgarFiling[] = [];
-  for (const entry of String(xml || '').matchAll(/<entry>([\s\S]*?)<\/entry>/gi)) {
+  for (const entry of Array.from(String(xml || '').matchAll(/<entry>([\s\S]*?)<\/entry>/gi))) {
     const body = entry[1];
     const form = tagValue(body, 'filing-type') || tagValue(body, 'type');
     if (form && !form.toUpperCase().startsWith(formPrefix)) continue;
@@ -2135,7 +2135,7 @@ export function parseIssuerCatalog(text: string): CatalogEntry[] {
   if (!funds.size) {
     // The catalog is now a card listing, not a table: "PAPI", then "[name](url)", then "Market Price as of mm/dd/yyyy" and "$price".
     const cardRe = /(?:^|\n)([A-Z0-9]{2,6})[ \t]*\n+\[([^\]\n]+)\]\((https?:[^)\s]+)\)(?:[ \t]*\n+Market Price as of (\d{1,2}\/\d{1,2}\/\d{4})[\s\S]{0,200}?\$([\d,.]+))?/g;
-    for (const match of source.matchAll(cardRe)) {
+    for (const match of Array.from(source.matchAll(cardRe))) {
       const ticker = sanitizeTicker(match[1]);
       let fundPage: string;
       try { const parsed = new URL(match[3], ISSUER_SITE); fundPage = `${parsed.origin}${parsed.pathname}`; } catch { continue; }
@@ -2147,7 +2147,7 @@ export function parseIssuerCatalog(text: string): CatalogEntry[] {
       });
     }
   }
-  const list = [...funds.values()].sort((a, b) => a.ticker.localeCompare(b.ticker));
+  const list = Array.from(funds.values()).sort((a, b) => a.ticker.localeCompare(b.ticker));
   if (!list.length) throw new Error('catalog: no Parametric fund links found');
   return list;
 }
@@ -2328,10 +2328,10 @@ export function parseIssuerDistributions(text: string): Array<{ epoch: number; a
 export function holdingsDownloadUrl(text: string, ticker: string): string | null {
   const source = String(text ?? '');
   const candidates: string[] = [];
-  for (const match of source.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi)) {
+  for (const match of Array.from(source.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi))) {
     if (/download\s+(full\s+)?holdings/i.test(cleanText(match[2]))) candidates.push(match[1]);
   }
-  for (const match of source.matchAll(/\[([^\]]*holdings[^\]]*)\]\(([^)\s]+)\)/gi)) {
+  for (const match of Array.from(source.matchAll(/\[([^\]]*holdings[^\]]*)\]\(([^)\s]+)\)/gi))) {
     if (/download/i.test(match[1])) candidates.push(match[2]);
   }
   for (const candidate of candidates) {
@@ -2651,7 +2651,7 @@ export function mergeHistory(previous: JsonRecord[], fresh: ChartDay[]): JsonRec
     if (publishedAdj !== null && row['Adj Close'] !== published!['Adj Close'] && Math.abs(raw - publishedAdj) <= 0.005 + ADJ_CLOSE_NOISE) row['Adj Close'] = published!['Adj Close'];
     byDate.set(day.date, row);
   }
-  return [...byDate].sort(([a], [b]) => a.localeCompare(b)).map(([, row]) => row);
+  return Array.from(byDate).sort(([a], [b]) => a.localeCompare(b)).map(([, row]) => row);
 }
 
 export function chartDaysFromRows(rows: JsonRecord[]): ChartDay[] {
@@ -2894,7 +2894,7 @@ export async function loadIssuerApi(productId: string, ticker: string, config: U
   const loaded: Record<string, ApiJson> = { detail: {}, pricing: {}, returns: {}, yields: {}, distribution: {} };
   let firstError: Error | null = null;
   const failed: string[] = [];
-  for (const [index, part] of ISSUER_API_PARTS.entries()) {
+  for (const [index, part] of Array.from(ISSUER_API_PARTS.entries())) {
     const name = names[index];
     try {
       const text = await fetchIssuerText(issuerApiUrl(productId, part), `[ product   ] ${ticker} ${part.replace('detail/', '')}`, config);
@@ -3561,7 +3561,7 @@ export const CONTROL_NAMES = [
   ...['PERFORMANCE', 'TOTAL_RETURN'].flatMap((prefix) => RETURN_PERIODS.map((period) => `${prefix}_${period}`)),
 ] as const;
 export type ControlName = (typeof CONTROL_NAMES)[number];
-export const CONFIG_FILE_URL = new URL('./update-data.config.json', import.meta.url);
+export const CONFIG_FILE_URL = new URL('./update-data.config.json', pathToFileURL(__filename).href);
 // Legacy environment aliases that keep working next to PARAMETRIC_<NAME> and <NAME>.
 const CONTROL_ALIASES: Partial<Record<ControlName, string[]>> = {
   MAX_FETCHES: ['PARAMETRIC_LIMIT'],
@@ -3696,10 +3696,10 @@ async function main(): Promise<void> {
     } catch (error) { console.warn(`[ catalog   ] ${errorMessage(error)} — retained published catalog`); }
   }
   // Published funds stay in the universe: every row without a live catalog, only the ones with data next to a live catalog.
-  for (const [ticker, row] of previousIndex) if (!catalog.has(ticker) && (!live || row.dataFile)) catalog.set(ticker, catalogFundFromIndex(ticker, row));
+  for (const [ticker, row] of Array.from(previousIndex)) if (!catalog.has(ticker) && (!live || row.dataFile)) catalog.set(ticker, catalogFundFromIndex(ticker, row));
   // Q27: a TICKERS entry outside the live catalog and the published funds stops the run before any fund request
   assertKnownTickers(config.tickers.length ? config.tickers : null, knownTickers(live, previousRows), 'the Parametric catalog or published feed');
-  const universe = [...catalog.values()].sort((a, b) => (a.ticker < b.ticker ? -1 : a.ticker > b.ticker ? 1 : 0));
+  const universe = Array.from(catalog.values()).sort((a, b) => (a.ticker < b.ticker ? -1 : a.ticker > b.ticker ? 1 : 0));
   if (!universe.length) throw new Error('No verified issuer catalog or published seed available');
   console.log(`[ catalog   ] ${universe.length} Parametric ETFs (${catalogSource})`);
 
@@ -3816,7 +3816,7 @@ async function main(): Promise<void> {
 // Entry point (kept at the end: main() relies on the let bindings above)
 // ---------------------------------------------------------------------------
 
-if ((import.meta as { main?: boolean }).main) {
+async function runCli(): Promise<void> {
   if (process.argv.includes('-h') || process.argv.includes('--help')) {
     console.log(USAGE.trim());
     outputPrintConfig('Parametric effective configuration', readConfig(await runtimeControls(process.env)));
@@ -3826,6 +3826,12 @@ if ((import.meta as { main?: boolean }).main) {
       process.exitCode = 1;
     });
   }
+}
+if (require.main === module) {
+  runCli().catch((error: unknown) => {
+    console.error(error);
+    process.exitCode = 1;
+  });
 }
 
 // <holdings-guard> shared block of .claude/tools/etfs/etf-std/holdings-guard.block.ts, applied by apply-holdings-guard.ts: never edit it in one repo
