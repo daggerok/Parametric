@@ -65,13 +65,13 @@
   "source": "derived: shares outstanding x NAV (the issuer publishes no net assets figure)"
  },
  "yields": {
-  "dividendYield": 7.11,
-  "dividendYieldText": "7.11%",
+  "dividendYield": 7.1,
+  "dividendYieldText": "7.10%",
   "dividendYieldBasis": "indicated",
   "dividendYieldKind": "indicated yield computed by the updater: regular distributions of a year / last close (special and old distributions left out)",
-  "secYield": 2.93,
-  "secYieldText": "2.93%",
-  "secYieldKind": "30-day SEC yield as published by eatonvance.com, as of Dec 29 2026"
+  "secYield": 2.95,
+  "secYieldText": "2.95%",
+  "secYieldKind": "30-day SEC yield as published by eatonvance.com, as of Dec 30 2026"
  },
  "returns": {
   "derivedFrom": "official Eaton Vance / MSIM published returns; month-to-date and history-derived periods use the Yahoo Finance adjusted series",
