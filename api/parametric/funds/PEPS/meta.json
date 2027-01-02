@@ -76,36 +76,36 @@
  "returns": {
   "derivedFrom": "official Eaton Vance / MSIM published returns; month-to-date and history-derived periods use the Yahoo Finance adjusted series",
   "monthEnd": {
-   "asOfDate": "Nov 30 2026",
-   "mo1": -3.22,
-   "mo1Text": "-3.22%",
-   "qtd": -3.96,
-   "qtdText": "-3.96%",
-   "ytd": 8.22,
-   "ytdText": "8.22%",
-   "yr1": 8.32,
-   "yr1Text": "8.32%",
+   "asOfDate": "Dec 31 2026",
+   "mo1": -2.31,
+   "mo1Text": "-2.31%",
+   "qtd": -6.18,
+   "qtdText": "-6.18%",
+   "ytd": 5.72,
+   "ytdText": "5.72%",
+   "yr1": 5.72,
+   "yr1Text": "5.72%",
    "yr3": null,
    "yr3Text": "—",
    "yr5": null,
    "yr5Text": "—",
    "yr10": null,
    "yr10Text": "—",
-   "sinceInception": 12.99,
-   "sinceInceptionText": "12.99%"
+   "sinceInception": 11.23,
+   "sinceInceptionText": "11.23%"
   },
   "quarterEndBasis": "official Eaton Vance / MSIM quarter-end NAV returns (fund detail page)",
   "quarterEnd": {
-   "asOfDate": "Sep 30 2026",
-   "ytd": 12.68,
-   "yr1": 16.54,
+   "asOfDate": "Dec 31 2026",
+   "ytd": 5.72,
+   "yr1": 5.72,
    "yr3": null,
    "yr5": null,
    "yr10": null,
-   "sinceInception": 16.67
+   "sinceInception": 11.23
   },
   "returnsBasis": "official Eaton Vance / MSIM month-end NAV returns (fund detail page)",
-  "performanceAsOf": "2026-11-30"
+  "performanceAsOf": "2026-12-31"
  },
  "distributions": {
   "frequency": "Quarterly",
